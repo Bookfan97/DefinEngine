@@ -21,3 +21,5 @@ Contents: scope in/out/deferred · decisions-at-a-glance table with source ticke
 Every deferred item from the map is recorded as deferred inside §1; both stretch fog patches (console, asset browser) are named there too. The map closes when the author iterates on this document.
 
 ## Comments
+
+Spec-iteration 1 (2026-12-24, user decisions, all accepted): default dock layout seeded via `DockBuilder` — hierarchy left, viewport center, inspector right; empty-state hint lines in hierarchy and inspector; create-object parents under the current selection (else root) with uniquified names; Esc/Q-E rulings recorded on ticket 07. Folded into `docs/editor-spec.md` §6/§7/§10 as iteration 1.

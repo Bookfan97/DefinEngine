@@ -1,6 +1,6 @@
 # DefinEngine Editor — Implementation Spec
 
-**Status:** build-ready draft, awaiting author iteration. Produced by the wayfinder map at `.scratch/editor-ui-setup/` (2026-12-23); every claim traces to a resolved ticket there. Research source material: branches `research/ui-toolkit` (commit `6e6c39f`) and `research/editor-architecture` (ref `7846807`) on `https://github.com/Bookfan97/DefinEngine` — never merged, reference only. Domain vocabulary: `GLOSSARY.md`.
+**Status:** build-ready draft, iteration 1 folded in (2026-12-24), awaiting author sign-off. Produced by the wayfinder map at `.scratch/editor-ui-setup/` (2026-12-23); every claim traces to a resolved ticket there. Research source material: branches `research/ui-toolkit` (commit `6e6c39f`) and `research/editor-architecture` (ref `7846807`) on `https://github.com/Bookfan97/DefinEngine` — never merged, reference only. Domain vocabulary: `GLOSSARY.md`.
 
 ## 1. Scope
 
@@ -57,13 +57,13 @@ input rebase                       // existing
 
 ## 6. Panels
 
-**Dockspace + menu bar.** Full-viewport dockspace with `BeginMenuBar`. Menu set: **create-object** (`Scene::CreateObject("GameObject"…)` as a root, unique-ified name), **panel toggles** (viewport/hierarchy/inspector visibility), **Help/About**. No New/Open/Save — serialization does not exist. Layout persistence: ImGui's built-in `imgui.ini`, defaults accepted.
+**Dockspace + menu bar.** Full-viewport dockspace with `BeginMenuBar`. **Default layout** (first run, no `imgui.ini` present): seeded via the `DockBuilder` API — **hierarchy docked left, viewport center, inspector right**; after first run, `imgui.ini` owns the layout. Menu set: **create-object** — parented **under the current selection** when one exists, else at scene root, with the name uniquified against existing objects (`GameObject`, `GameObject 2`, …); **panel toggles** (viewport/hierarchy/inspector visibility); **Help/About**. No New/Open/Save — serialization does not exist. Layout persistence: ImGui's built-in `imgui.ini`, defaults accepted.
 
 **Viewport.** Displays the FBO (§5). Hover state drives input routing (§7). Renders the scene every frame — edit mode **ticks the scene** in `EditorApplication::Update` as the sample does (`MeshComponent::Update` is what submits render commands; pausing blanks the view). Dead objects purge naturally on the tick.
 
-**Hierarchy.** Walks `Scene::GetRoots()` → `GameObject::GetChildren()`, filtering `!IsAlive()`. Click a row → editor-side selection (the same state the inspector binds to). **Drag-to-reparent:** ImGui drag-drop on rows; drop calls `GameObject::SetParent(target)`; drop on the root area calls `SetParent(obj, nullptr)`; the engine's existing ancestor cycle-guard refuses invalid moves via its `bool` — invalid drops simply no-op. Entirely within editor-owned input; no engine changes.
+**Hierarchy.** Walks `Scene::GetRoots()` → `GameObject::GetChildren()`, filtering `!IsAlive()`. Click a row → editor-side selection (the same state the inspector binds to). **Drag-to-reparent:** ImGui drag-drop on rows; drop calls `GameObject::SetParent(target)`; drop on the root area calls `SetParent(obj, nullptr)`; the engine's existing ancestor cycle-guard refuses invalid moves via its `bool` — invalid drops simply no-op. Entirely within editor-owned input; no engine changes. **Empty state:** one disabled hint line (`Scene is empty`), never a blank panel.
 
-**Inspector.** Bound to editor-side selection (empty-selection state: show nothing or a hint). One explicit `DrawInspector(GameObject*)` in editor code, rows hand-written:
+**Inspector.** Bound to editor-side selection; **empty state: one disabled hint line (`Select an object to inspect`)** — a blank panel reads as broken. One explicit `DrawInspector(GameObject*)` in editor code, rows hand-written:
 
 | Row | Widget | Read | Write |
 |---|---|---|---|
@@ -78,7 +78,7 @@ The quat remains the stored truth; there is no dirty system to maintain (world t
 
 **Model: the editor owns all input.** `EditorApplication::Init` installs GLFW wrapper callbacks (key/mouse/cursor) that chain ImGui's handlers and **never forward to the engine's saved callbacks**. Consequently `InputManager` stays empty in the editor process — `PlayerControllerComponent` and any gameplay input are inert automatically, no capture-gating machinery exists or is needed, and no stuck-key pairing can occur (nothing is conditionally forwarded). `WantCapture*` is consulted at callback time (`pollEvents` precedes `Update`). The sample exe's input path is untouched (separate process).
 
-**Editor camera controls** (all gated on viewport-panel hover): **RMB + mouse-look fly**, **WASD + vertical movement**, **wheel zoom**, **F frames the selected object**. Alt-orbit deferred. Quit/Escape handling is editor-side (window close works natively through GLFW).
+**Editor camera controls** (all gated on viewport-panel hover): **RMB + mouse-look fly**, **WASD** horizontal + **Q/E** down/up vertical, **wheel zoom**, **F frames the selected object**. Alt-orbit deferred. **Esc does not quit** — quitting is window-close only (a focused inspector text field would otherwise eat Esc, and accidental quits are the classic editor sin); GLFW window close works natively.
 
 ## 8. Engine change inventory (complete)
 
@@ -100,9 +100,9 @@ Everything else — input callbacks, `InputManager`, `SetParent`, all transform/
 ## 10. Verification
 
 1. Sample `GameDevelopmentProject` builds and runs **behavior-identically** (default FBO `0`, no camera override, defaulted `Render`, unchanged callbacks) on macOS, Windows, Linux — existing CI must stay green.
-2. `Editor` builds on macOS (primary); launches to a dockspace with three dockable panels; layout persists via `imgui.ini`.
+2. `Editor` builds on macOS (primary); launches to a dockspace with three dockable panels **seeded at the default layout (hierarchy left, viewport center, inspector right)**; layout persists via `imgui.ini`.
 3. Scene renders inside the viewport panel; FBO follows panel resize; editor camera flies on hover only; sample-style scenes with `PlayerControllerComponent` do **not** respond in the editor.
-4. Hierarchy shows the scene tree (dead objects filtered); click selects; drag-reparent works, self/descendant drops no-op; inspector edits name/transform write-through, rotation round-trips without snapping.
+4. Hierarchy shows the scene tree (dead objects filtered), empty-scene hint present; click selects; drag-reparent works, self/descendant drops no-op; create-object parents under selection with uniquified names; inspector edits name/transform write-through with empty-state hint, rotation round-trips without snapping.
 
 ## Appendix — source map
 

@@ -22,3 +22,5 @@ Decide the input-routing policy now that every enabler exists (toolkit locked in
 - **Panel input**: panels consume events per ImGui `io` (`WantCapture*` consulted at callback time, since `pollEvents` precedes `Update`); editor-side hover state routes camera controls only while the viewport panel is hovered.
 
 ## Comments
+
+Spec-iteration 1 (2026-12-24, user decision): **Esc does not quit** — window-close only (focused text fields must not trigger it); **Q/E** are the vertical fly keys (down/up) alongside WASD. Folded into `docs/editor-spec.md` §7.
