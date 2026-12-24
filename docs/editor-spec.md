@@ -42,6 +42,7 @@ app->Update(dt)
 bind scene-pass framebuffer        // new: default 0 (backbuffer)
 clear                              // existing — clears whatever is bound
 RenderQueue::Draw(scene camera)    // existing
+bind default framebuffer (0)       // UI pass must not inherit the scene-pass target
 app->Render(dt)                    // new hook — editor: ImGui NewFrame → panels → ImGui::Render
 glfwSwapBuffers
 input rebase                       // existing

@@ -19,3 +19,5 @@ Decide how the rendered scene reaches the dockable viewport panel. Options: **re
 - **Graduated**: the input-routing fog patch is now specifiable and lives as ticket **07-input-routing** (unblocked — every enabler is resolved).
 
 ## Comments
+
+Build-time amendment, slice 1 (2026-12-24): `Engine::Run` rebinds the **default framebuffer (0) after the scene draw, before `app->Render`** — the scene-pass FBO must not still be bound when the UI pass starts, because ImGui's OpenGL3 backend renders to whatever framebuffer is bound. Folded into spec §4; the engine line shipped in slice 1 alongside the six seams.
