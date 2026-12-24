@@ -18,3 +18,5 @@ Decide the mechanism by which the inspector edits the hand-picked property set �
 - **Fact-check that shook loose new work**: `Scene` exposes no public object iteration for the hierarchy panel (private `m_objects`; only `CreateObject`/`SetParent`/`GetMainCamera`/`CollectLights` seen) and a `GameObject` children getter is unconfirmed — surfaced as ticket **08-hierarchy-read-api** (unblocked).
 
 ## Comments
+
+Build-time amendment, slice 3 (2026-12-24): the rotation row's read path does **not** use `glm::eulerAngles` — measured, it fails to invert a Y\*X\*Z composition for all six axis orders (glm's extraction is its own convention). Replaced with a **matched pair**: `QuatFromEulerDegrees` (write) + `EulerDegreesFromQuat` (display, matrix-element YXZ extraction), proven by a 6-case round-trip test including near-gimbal (89° pitch) and yaw beyond ±90°. Spec §6's table cell updated; the quat-as-stored-truth boundary from this ticket's Answer is unchanged.

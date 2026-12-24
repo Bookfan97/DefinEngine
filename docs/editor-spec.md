@@ -70,7 +70,7 @@ input rebase                       // existing
 |---|---|---|---|
 | Name | `InputText` | `GetName()` | `SetName()` |
 | Position | `DragFloat3` | `GetPosition()` | `SetPosition()` — write-through |
-| Rotation | `DragFloat3` (Euler **degrees**) | `glm::eulerAngles` → degrees | degrees → radians → quat → `SetRotation()` |
+| Rotation | `DragFloat3` (Euler **degrees**) | matched YXZ extraction — `EulerDegreesFromQuat` (`glm::eulerAngles` uses a different convention and does **not** invert the write path; round-trip test-proven, incl. near-gimbal) | degrees → Y\*X\*Z quat composition + normalize → `SetRotation()` |
 | Scale | `DragFloat3` | `GetScale()` | `SetScale()` |
 
 The quat remains the stored truth; there is no dirty system to maintain (world transforms recompute by lazy parent-walk). **Boundary:** the engine gains zero registration tables/macros/property headers; a new property means a new explicit row; component rows beyond transform require explicit per-field engine setters first (e.g. `CameraComponent` has none today).
