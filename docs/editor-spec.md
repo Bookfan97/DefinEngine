@@ -91,6 +91,7 @@ The quat remains the stored truth; there is no dirty system to maintain (world t
 | 4 | `engine/source/Engine.cpp` | call `m_application->Render(dt)` between scene draw and `SwapBuffers` |
 | 5 | `engine/source/scene/Scene.h` | `const std::vector<std::unique_ptr<GameObject>>& GetRoots() const` |
 | 6 | `engine/source/scene/GameObject.h` | `const std::vector<std::unique_ptr<GameObject>>& GetChildren() const` |
+| 7 | `engine/source/Engine.h/.cpp` | `SetWindowTitle(const char*)` → `glfwSetWindowTitle`; the sample never calls it, so its default title is unchanged (amended 2026-12-24 after slice 2 found the editor inheriting `"GameDevelopmentProject"`) |
 
 Everything else — input callbacks, `InputManager`, `SetParent`, all transform/name setters, `RenderQueue`, the sample `source/` — **stays exactly as it is.**
 

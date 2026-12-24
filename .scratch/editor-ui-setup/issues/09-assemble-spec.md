@@ -23,3 +23,5 @@ Every deferred item from the map is recorded as deferred inside §1; both stretc
 ## Comments
 
 Spec-iteration 1 (2026-12-24, user decisions, all accepted): default dock layout seeded via `DockBuilder` — hierarchy left, viewport center, inspector right; empty-state hint lines in hierarchy and inspector; create-object parents under the current selection (else root) with uniquified names; Esc/Q-E rulings recorded on ticket 07. Folded into `docs/editor-spec.md` §6/§7/§10 as iteration 1.
+
+Spec amendment, slice 3 close (2026-12-24, user decision): **added engine seam row 7** — `Engine::SetWindowTitle(const char*)`, defaulted behavior for the sample; editor sets `"DefinEngine Editor"`. Discovered in slice 2 when the editor window inherited the hardcoded sample title. Spec §8 inventory updated; engine-side code rides with the mixed-WIP files still pending the author's landing decision.
