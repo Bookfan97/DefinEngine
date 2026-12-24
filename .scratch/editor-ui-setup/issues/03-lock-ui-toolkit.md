@@ -19,3 +19,5 @@ Lock the editor's UI toolkit: Dear ImGui vs Nuklear vs Qt (or something the rese
 - **Research pointer**: ticket 01 `## Answer`; branch `research/ui-toolkit`, file `research/ui-toolkit-comparison.md` on `https://github.com/Bookfan97/DefinEngine`.
 
 ## Comments
+
+Vendoring record (2026-12-24, slice 2): pinned to tag **`v1.93.1-docking`** at `144727fad6ded3055d388dadc4072c9c25ee1891` (`IMGUI_VERSION "1.93.1"`) in `engine/thirdparty/imgui/` — upstream tags the docking line separately as `vX.Y.Z-docking`; the newest docking tag at vendoring was `v1.93.1-docking`. Recorded in spec §3.
