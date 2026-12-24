@@ -1,6 +1,7 @@
 # Map: Setup editor and UI
 
 Label: `wayfinder:map`
+Status: **complete** — closed 2026-12-24 after one author iteration; destination artifact: [`docs/editor-spec.md`](../../docs/editor-spec.md) (iteration 1); all 9 tickets resolved, fog empty.
 
 ## Destination
 
@@ -35,8 +36,7 @@ An implementation-ready spec for DefinEngine's editor: the UI toolkit locked, th
 
 ## Not yet specified
 
-- **Console panel** — the engine logs via scattered `std::cout`/`std::cerr` only, so this likely graduates as a `task` ticket (add a minimal logging sink) followed by the panel decision.
-- **Asset browser panel** — stretch only; it may graduate only if it can be specified without the out-of-scope asset registry/hot-reload work.
+<!-- none — map closed 2026-12-24 with no ungraduated fog; the two stretch patches moved to Out of scope below -->
 
 ## Out of scope
 
@@ -44,3 +44,5 @@ An implementation-ready spec for DefinEngine's editor: the UI toolkit locked, th
 - **Undo/redo** — a subsystem, not a setup step; would carry the map past its destination (user decision, Round 2).
 - **Scene file save/load** — the engine has zero serialization today; it is its own effort (user decision, Round 2).
 - **Asset hot-reload / asset browser registry** — depends on unfinished asset-management work; the asset browser stays only as stretch fog that must live without it (user decision, Round 2).
+- **Console panel (with its logging-sink prerequisite)** — stretch at charting; never graduated, and the destination's MVP core specified without it — spec §1 records it as deferred. Returns only if the destination is redrawn.
+- **Asset browser panel** — stretch at charting, dependency-blocked by the out-of-scope registry/hot-reload work above; the destination closed without it — spec §1 records it as deferred. Returns only if the destination is redrawn.
