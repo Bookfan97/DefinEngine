@@ -18,3 +18,10 @@ target_link_libraries(${PROJECT_NAME}
     Engine
     imgui
 )
+
+# Seam smoke test (spec §10.3): three frames, reads FBO pixels — no GUI needed
+add_executable(SeamSmoke
+    seam_smoke.cpp
+    render/ViewportFramebuffer.cpp
+)
+target_link_libraries(SeamSmoke Engine)

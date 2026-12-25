@@ -103,7 +103,7 @@ Everything else — input callbacks, `InputManager`, `SetParent`, all transform/
 
 1. Sample `GameDevelopmentProject` builds and runs **behavior-identically** (default FBO `0`, no camera override, defaulted `Render`, unchanged callbacks) on macOS, Windows, Linux — existing CI must stay green.
 2. `Editor` builds on macOS (primary); launches to a dockspace with three dockable panels **seeded at the default layout (hierarchy left, viewport center, inspector right)**; layout persists via `imgui.ini`.
-3. Scene renders inside the viewport panel; FBO follows panel resize; editor camera flies on hover only; sample-style scenes with `PlayerControllerComponent` do **not** respond in the editor.
+3. Scene renders inside the viewport panel; FBO follows panel resize; editor camera flies on hover only; sample-style scenes with `PlayerControllerComponent` do **not** respond in the editor. **Automated portion:** the `SeamSmoke` target (`editor/seam_smoke.cpp`) drives three frames headlessly and reads FBO pixels — zero-matrix override must draw nothing (proves the camera-override seam), real camera must draw into the FBO (proves render-to-texture routing). Run: `./build/editor_build/SeamSmoke` (verified PASS, 246 px, 2026-12-25). Hover-gating and inertness of gameplay input remain interactive checks.
 4. Hierarchy shows the scene tree (dead objects filtered), empty-scene hint present; click selects; drag-reparent works, self/descendant drops no-op; create-object parents under selection with uniquified names; inspector edits name/transform write-through with empty-state hint, rotation round-trips without snapping.
 
 ## Appendix — source map
