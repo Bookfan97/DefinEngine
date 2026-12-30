@@ -187,7 +187,8 @@ RenderQueue &Engine::GetRenderQueue()
     return m_renderQueue;
 }
 
-FileSystem & Engine::GetFileSystem() {
+FileSystem &Engine::GetFileSystem()
+{
     return m_fileSystem;
 }
 

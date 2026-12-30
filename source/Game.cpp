@@ -6,14 +6,13 @@
 #define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
 
-
 bool Game::Init()
 {
-    auto& fs = eng::Engine::GetInstance().GetFileSystem();
+    auto &fs = eng::Engine::GetInstance().GetFileSystem();
     auto path = fs.GetAssetsFolder() / "brick.png";
 
     int width, height, channels;
-    unsigned char* data = stbi_load(path.string().c_str(), &width, &height, &channels, 0);
+    unsigned char *data = stbi_load(path.string().c_str(), &width, &height, &channels, 0);
 
     if (data)
     {
@@ -30,7 +29,6 @@ bool Game::Init()
     m_scene->SetMainCamera(camera);
 
     m_scene->CreateObject<TestObject>("TestObject");
-
 
     std::string vertexShaderSource = R"(
         #version 330 core
@@ -62,63 +60,37 @@ bool Game::Init()
         }
     )";
 
-    auto& graphicsAPI = eng::Engine::GetInstance().GetGraphicsAPI();
+    auto &graphicsAPI = eng::Engine::GetInstance().GetGraphicsAPI();
     auto shaderProgram = graphicsAPI.CreateShaderProgram(vertexShaderSource, fragmentShaderSource);
 
     auto material = std::make_shared<eng::Material>();
     material->SetShaderProgram(shaderProgram);
 
-    std::vector<float> vertices =
-    {
-        0.5f, 0.5f, 0.5f, 1.0f, 0.0f, 0.0f,
-        -0.5f, 0.5f, 0.5f, 0.0f, 1.0f, 0.0f,
-        -0.5f, -0.5f, 0.5f, 0.0f, 0.0f, 1.0f,
-        0.5f, -0.5f, 0.5f, 1.0f, 1.0f, 0.0f,
+    std::vector<float> vertices = {0.5f,  0.5f,  0.5f,  1.0f, 0.0f, 0.0f, -0.5f, 0.5f,  0.5f,  0.0f, 1.0f, 0.0f,
+                                   -0.5f, -0.5f, 0.5f,  0.0f, 0.0f, 1.0f, 0.5f,  -0.5f, 0.5f,  1.0f, 1.0f, 0.0f,
 
-        0.5f, 0.5f, -0.5f, 1.0f, 0.0f, 0.0f,
-        -0.5f, 0.5f, -0.5f, 0.0f, 1.0f, 0.0f,
-        -0.5f, -0.5f, -0.5f, 0.0f, 0.0f, 1.0f,
-        0.5f, -0.5f, -0.5f, 1.0f, 1.0f, 0.0f
-    };
+                                   0.5f,  0.5f,  -0.5f, 1.0f, 0.0f, 0.0f, -0.5f, 0.5f,  -0.5f, 0.0f, 1.0f, 0.0f,
+                                   -0.5f, -0.5f, -0.5f, 0.0f, 0.0f, 1.0f, 0.5f,  -0.5f, -0.5f, 1.0f, 1.0f, 0.0f};
 
-    std::vector<unsigned int> indices =
-    {
-        // front face
-        0, 1, 2,
-        0, 2, 3,
-        // top face
-        4, 5, 1,
-        4, 1, 0,
-        // right face
-        4, 0, 3,
-        4, 3, 7,
-        // left face
-        1, 5, 6,
-        1, 6, 2,
-        // bottom face
-        3, 2, 6,
-        3, 6, 7,
-        // back face
-        4, 7, 6,
-        4, 6, 5
-    };
+    std::vector<unsigned int> indices = {// front face
+                                         0, 1, 2, 0, 2, 3,
+                                         // top face
+                                         4, 5, 1, 4, 1, 0,
+                                         // right face
+                                         4, 0, 3, 4, 3, 7,
+                                         // left face
+                                         1, 5, 6, 1, 6, 2,
+                                         // bottom face
+                                         3, 2, 6, 3, 6, 7,
+                                         // back face
+                                         4, 7, 6, 4, 6, 5};
 
     eng::VertexLayout vertexLayout;
 
     // Postion
-    vertexLayout.elements.push_back({
-        0,
-        3,
-        GL_FLOAT,
-        0
-        });
+    vertexLayout.elements.push_back({0, 3, GL_FLOAT, 0});
     // Color
-    vertexLayout.elements.push_back({
-        1,
-        3,
-        GL_FLOAT,
-        sizeof(float) * 3
-        });
+    vertexLayout.elements.push_back({1, 3, GL_FLOAT, sizeof(float) * 3});
     vertexLayout.stride = sizeof(float) * 6;
 
     auto mesh = std::make_shared<eng::Mesh>(vertexLayout, vertices, indices);
@@ -138,9 +110,8 @@ bool Game::Init()
     objectC->SetRotation(glm::vec3(1.0f, 0.0f, 1.0f));
     objectC->SetScale(glm::vec3(1.5f, 1.5f, 1.5f));
 
-    
     eng::Engine::GetInstance().SetScene(std::unique_ptr<eng::Scene>(m_scene));
-    
+
     return true;
 }
 

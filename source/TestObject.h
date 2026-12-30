@@ -9,5 +9,5 @@ class TestObject : public eng::GameObject
 
     void Update(float deltaTime) override;
 
-private:
+  private:
 };
